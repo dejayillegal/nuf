@@ -1,0 +1,16 @@
+{
+  "name": "@aas/bridge",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/server.ts",
+  "dependencies": {
+    "express": "4.21.2",
+    "multer": "1.4.5-lts.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --loader ts-node/esm src/server.ts",
+    "test": "echo no-bridge-tests-yet",
+    "lint": "echo lint-bridge"
+  }
+}
