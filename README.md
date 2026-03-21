@@ -1,31 +1,89 @@
-Romance-Opoly — AAA-MVP Full Project
-======================================
+Romance-Opoly + Ableton Automation Studio — Production Readiness Baseline
+=======================================================================
 
-This repository is an AAA-MVP starter for a real-time Monopoly-style couples game.
-It includes server, client, infra, and CI scaffolding.
+This repository currently contains two runnable stacks:
 
-Run with Docker Compose (recommended)
-------------------------------------
-1. Ensure Docker & Docker Compose are installed.
-2. From project root run: docker compose up --build
-3. The server will be available at http://localhost:4000
-4. Create a game and join from another device/browser to play real-time
+1. `server/` + `client/`: Romance-Opoly multiplayer game backend and static frontend.
+2. `ableton-automation-studio/`: TypeScript monorepo for Ableton analysis, automation suggestioning, and web/API tooling.
 
-Structure
----------
-- server/: Node server with WebSocket and Postgres integration. Contains transactional game actions.
-- client/: Polished client with canvas-based board, dice UI and card flip animations.
-- sql/: schema.sql with required tables.
-- docker-compose.yml: local infra for Postgres & Redis
+Quick start
+-----------
 
-Production notes
-----------------
-- This is an MVP. To reach production you should: add authentication, TLS, asset optimization, monitoring, extensive test suites, and content moderation for adult features.
+### Install
 
+```bash
+# from repo root
+cd server && npm install
+cd ../ableton-automation-studio && npm install
+```
 
-Upgrades in this package:
-- Procedural Three.js-based dice and token rendering (three_client.js)
-- Placeholder GLTF files in client/assets (dice_placeholder.gltf, token_placeholder.gltf)
-- Mobile-optimized sprite sheets token_sprites.png and card_sprites.png
+### Migrate (server/Postgres schema)
 
-Note: For production swap placeholder GLTFs with designer GLTF assets into client/assets and ensure sizes are optimized.
+```bash
+cd server
+npm run migrate
+```
+
+### Seed (server sample session)
+
+```bash
+cd server
+npm run seed
+```
+
+### Dev
+
+```bash
+# terminal 1: server
+cd server
+npm run dev
+
+# terminal 2: ableton API
+cd ableton-automation-studio/apps/api
+npm start
+
+# terminal 3: ableton bridge
+cd ableton-automation-studio/apps/bridge
+npm start
+```
+
+### Test
+
+```bash
+# server
+cd server
+npm test
+
+# ableton monorepo
+cd ableton-automation-studio
+npm test
+```
+
+### Build/typecheck
+
+```bash
+# server runtime build check
+cd server
+npm run build
+
+# ableton workspace build
+cd ableton-automation-studio
+npm run build
+```
+
+Production hardening already done
+---------------------------------
+
+- Added runtime validation for server-side purchase operations and safer WebSocket action checks (turn + actor authorization).
+- Replaced placeholder tests with executable automated tests.
+- Upgraded parser resilience for malformed ALS/XML fields with typed coercion and safe defaults.
+- Upgraded Ableton API request validation from permissive input to strict schema checks.
+- Improved web app flow to support real JSON analysis requests, loading/error states, and result-first UX.
+
+Remaining production work
+-------------------------
+
+- Add authentication and persistent identity for multiplayer sessions.
+- Replace in-memory `GAMES` room index with Redis-backed source of truth for horizontal scaling.
+- Add integration tests with disposable Postgres/Redis containers.
+- Add CI workflow for lint/test/build across both stacks.
