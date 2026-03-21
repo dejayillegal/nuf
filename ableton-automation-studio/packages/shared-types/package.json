@@ -1,0 +1,11 @@
+{
+  "name": "@aas/shared-types",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/domain.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "echo lint-shared-types"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@aas/parser",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "fast-xml-parser": "4.5.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "echo lint-parser"
+  }
+}

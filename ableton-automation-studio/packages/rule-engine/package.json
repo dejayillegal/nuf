@@ -1,0 +1,11 @@
+{
+  "name": "@aas/rule-engine",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/rules.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "echo lint-rule-engine"
+  }
+}

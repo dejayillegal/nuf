@@ -1,0 +1,11 @@
+{
+  "name": "@aas/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo web build pending",
+    "test": "echo no-web-tests-yet",
+    "lint": "echo lint-web"
+  }
+}
