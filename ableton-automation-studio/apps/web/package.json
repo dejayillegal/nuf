@@ -3,9 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.20",
+    "@types/react-dom": "18.3.7"
+  },
   "scripts": {
-    "build": "echo web build pending",
-    "test": "echo no-web-tests-yet",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "test": "echo web tests not yet configured",
     "lint": "echo lint-web"
   }
 }
