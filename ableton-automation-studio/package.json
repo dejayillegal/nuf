@@ -7,8 +7,15 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run -ws build",
-    "test": "npm run -ws test",
-    "lint": "npm run -ws lint"
+    "build": "npm run --workspaces build",
+    "test": "vitest run",
+    "lint": "npm run --workspaces lint",
+    "typecheck": "npm run --workspaces build"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "ts-node": "10.9.2",
+    "typescript": "5.8.3",
+    "vitest": "2.1.9"
   }
 }
